@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_login.css') }}">
+    <title>Admin Login</title>
+</head>
+<body>
+    <div class="container">
+        <div class="login-form">
+            <h2>Admin Login</h2>
+            
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for message in messages %}
+                            <div class="flash-message error">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/admin_login" onsubmit="return validateCaptcha()">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required>
+          
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+          
+                <label for="captcha">Captcha</label>
+                    <div class="captcha-box">
+                      <span id="captcha-text" onclick="generateCaptcha()"></span>
+                    </div>
+                    <br>
+                    <input type="text" id="captcha" name="captcha" placeholder="Enter Captcha" required>
+
+                    <a href="{{ url_for('forgot_password') }}" class="forgot-password">Forgot Password?</a>
+                <button type="submit">Login</button>
+            </form>
+            <p>New admin? <a href="{{ url_for('signup') }}">Sign up here</a></p>
+        </div>
+    </div>
+
+    <script>
+        let currentCaptcha = "";
+    
+        function generateCaptcha() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            currentCaptcha = "";
+            for (let i = 0; i < 6; i++) {
+                currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById("captcha-text").innerText = currentCaptcha;
+        }
+    
+        function validateCaptcha() {
+            const userInput = document.getElementById("captcha").value;
+            if (userInput === currentCaptcha) {
+                return true;
+            } else {
+                alert("Incorrect CAPTCHA. Please try again.");
+                return false;
+            }
+        }
+    
+        window.onload = generateCaptcha;
+    </script>    
+</body>
+</html>

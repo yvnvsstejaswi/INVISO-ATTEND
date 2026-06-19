@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/notifications.css') }}">
+    <title>Student Notifications</title>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='icons/logo.jpeg') }}" alt="Logo">
+                </div>
+                <div class="title">
+                    <h2>Attendance Management System</h2>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-photo">
+                        <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile Photo">
+                    </div>
+                    <div class="admin-name">
+                        <span><b>{{ current_user.username }}</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <div class="nav-left"> 
+                    <a href="/student_dashboard">
+                        <img src="{{ url_for('static', filename='icons/arrow.png') }}" alt="Arrow" width="40" height="40">
+                    </a>
+                </div>
+                <div class="nav-center">
+                    <h2>Notifications</h2>
+                </div>
+                <div class="nav-right">
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('logout') }}">
+                                <img src="{{ url_for('static', filename='icons/logout_icon.jpg') }}" alt="Logout" class="logout-icon">
+                                <b>Log Out</b>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Notifications Content -->
+            <div class="content-section">
+                <div class="notification-container">
+                    <!-- Sample Notification -->
+                    <div class="notification-card unread">
+                        <div class="notification-title">
+                            <img src="{{ url_for('static', filename='icons/bell.png') }}" alt="Alert" width="20" height="20">
+                            Attendance Shortage Alert
+                        </div>
+                        <div class="notification-date">
+                            September 15, 2024 - 10:30 AM
+                        </div>
+                        <div class="notification-message">
+                            Your attendance in Computer Science has fallen below 75%. Please contact your department.
+                        </div>
+                    </div>
+
+                    <div class="notification-card">
+                        <div class="notification-title">
+                            <img src="{{ url_for('static', filename='icons/info.png') }}" alt="Info" width="20" height="20">
+                            Exam Schedule Updated
+                        </div>
+                        <div class="notification-date">
+                            September 14, 2024 - 3:45 PM
+                        </div>
+                        <div class="notification-message">
+                            Midterm exams for Mathematics have been rescheduled to October 10th.
+                        </div>
+                    </div>
+
+                    {% for notification in notifications %}
+                    <div class="notification-card {% if notification.unread %}unread{% endif %}">
+                        <div class="notification-title">
+                            <img src="{{ url_for('static', filename=notification.icon) }}" alt="Icon" width="20" height="20">
+                            {{ notification.title }}
+                        </div>
+                        <div class="notification-date">
+                            {{ notification.date }}
+                        </div>
+                        <div class="notification-message">
+                            {{ notification.message }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Flex container */
+  .main-panel {
+    display: flex;
+    height: 100vh;
+    width: 100%; 
+  }
+  
+  /* Left Panel */
+  .left-panel {
+    flex: 2; 
+    background-image: url("../icons/INVISO ATTEND.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  
+  /* Overlay text */
+  .overlay-text {
+    position: absolute;
+    bottom: 50px;
+    width: 98%;
+    text-align: center;
+    font-size: 24px;
+    color: rgb(18, 17, 17);
+    background-color: rgba(224, 40, 157, 0.4);
+    padding: 10px;
+    font-weight: bold;
+  }
+  
+  .right-panel {
+    background-color: #b3e5fc; 
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh; 
+  }
+  
+  .right-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: 10px;
+  }
+  
+  .right-header h2 {
+    margin: 10px 0 5px;
+    font-size: 22px;
+    color: #003366;
+  }
+  
+  .tagline {
+    font-size: 14px;
+    color: #333;
+  }
+
+  /* Right Panel */
+  .container {
+    flex: 1; 
+    background-color: #bfecf1;
+    padding: 10px;
+    padding-bottom: 20px;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+.logo {
+    width: 50%;
+    height: 50%;
+}
+
+.welcome-block {
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    padding: 5px 0; 
+}
+
+.welcome-message h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #f13737;
+}
+
+.welcome-message p {
+    margin: 5px 0 0;
+    font-size: 18px;
+    color: #081485;
+}
+
+  /* Buttons */
+  .button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #007bff;
+    color: rgb(243, 239, 239);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 20px;
+    cursor: pointer;
+    width: 220px;
+    height: 60px;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #0056b3;
+  }
+  
+  button img {
+    width: 30px;
+    height: 30px;
+  }
+  

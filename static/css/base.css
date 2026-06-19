@@ -1,0 +1,136 @@
+/* Basic Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Container */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #afdaef;
+    padding: 0;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #1c1b3f;
+    color: rgb(217, 224, 23);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 40px;
+    margin-right: 10px;
+}
+
+.title {
+    flex: 1;
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-photo img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.admin-name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.admin-name span {
+    color: rgb(217, 224, 23);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.admin-name span b {
+    color: rgb(217, 224, 23);
+    font-weight: 700;
+}
+
+/* Hover Effect */
+.admin-name:hover {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+}
+
+/* Logout Icon */
+.logout-icon {
+    width: 30px;
+    height: 30px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+/* Navigation */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #f89ce4;
+    border-bottom: 1px solid #eb52d4;
+    position: fixed;
+    top: 65px; 
+    left: 0;
+    right: 0;
+    z-index: 900;
+}
+
+.nav-left {
+   padding: 2px;
+}
+
+.nav-center {
+    flex: 1;
+    text-align: center;
+}
+
+.nav-center h2 {
+    color: #311cab;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.nav-right ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-right ul li a {
+    text-decoration: none;
+    color: #0e0000e6;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-right ul li a:hover {
+    background-color: #ea290b;
+    color: white;
+}

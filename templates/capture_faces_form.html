@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Capture Faces</title>
+  <style>
+    body {
+      background-color: rgb(229, 167, 220);
+      padding-top: 30px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 3rem auto;
+      padding: 10px 10px 20px 40px;
+      background: #60d978;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .container h1 {
+      text-align: center;
+      color: rgb(243, 10, 10)
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #191818;
+    }
+    input, select {
+      width: 90%;
+      padding: 0.8rem;
+      border: 1px solid #dddddd;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    button {
+      background: #35358e;
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #4130bd;
+    }
+    #camera-container {
+      display: none;
+    }
+    #camera-preview {
+      width: 640px;
+      height: 480px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin: 20px 0;
+      object-fit: contain;
+    }
+    #status {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 4px;
+      display: none;
+    }
+    .success {
+      background: #41bd9e;
+      color: #111211;
+    }
+    .error {
+      background: #359e9e;
+      color: #1b1919;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Capture Face Samples</h1>
+
+    <form id="captureForm" onsubmit="return handleSubmit(event)">
+      <div class="form-group">
+        <label for="user_id">User ID:</label>
+        <input type="number" id="user_id" name="user_id" required>
+      </div>
+
+      <div class="form-group">
+        <label for="user_name">User Name:</label>
+        <input type="text" id="user_name" name="user_name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role:</label>
+        <select id="role" name="role" required>
+          <option value="">-- Select Role --</option>
+          <option value="admin">Admin</option>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="samples">Number of Samples:</label>
+        <input type="number" id="samples" name="samples" value="100">
+      </div>
+
+      <button type="submit">Start Capture</button>
+      <button type="button" id="stopCaptureButton" onclick="stopCapture()">Stop Capture</button>
+    </form>
+
+    <div id="camera-container">
+      <img id="camera-preview" src="{{ url_for('video_feed') }}" alt="Video Feed">
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    async function handleSubmit(event) {
+      event.preventDefault();
+      const statusDiv = document.getElementById('status');
+      statusDiv.style.display = 'none';
+
+      try {
+        const formData = new FormData(document.getElementById('captureForm'));
+        const response = await fetch('/capture_faces', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.log('Error response:', errorText);
+          throw new Error('Capture failed to start');
+        }
+
+        const result = await response.json();
+
+        if (result.status !== 'success') {
+          throw result;
+        }
+
+        startProgressMonitoring();
+        showStatus(result);
+
+        document.getElementById('camera-container').style.display = 'block';
+      } catch (error) {
+        showStatus({ status: 'error', message: error.message || 'Failed to start capture' });
+      }
+
+      return false;
+    }
+
+    async function stopCapture() {
+      try {
+        const response = await fetch('/stop_capture', { method: 'POST' });
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.log('Error response:', errorText);
+          throw new Error('Failed to stop capture');
+        }
+
+        const result = await response.json();
+        if (result.status === 'success') {
+          showStatus({ status: 'success', message: 'Capture stopped successfully' });
+          document.getElementById('camera-container').style.display = 'none'; 
+        } else {
+          throw new Error(result.message || 'Unknown error');
+        }
+      } catch (error) {
+        showStatus({ status: 'error', message: error.message || 'Failed to stop capture' });
+      }
+    }
+
+    function startProgressMonitoring() {
+      const progressCheck = setInterval(async () => {
+        try {
+          const response = await fetch('/capture_status');
+          if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || 'Status check failed');
+          }
+
+          const status = await response.json();
+          if (!status.active || status.count >= status.samples) {
+            clearInterval(progressCheck);
+            showStatus({ status: 'success', message: `Captured ${status.count} samples successfully!` });
+            document.getElementById('camera-container').style.display = 'none'; // Stop camera feed after 100 images
+          }
+        } catch (error) {
+          clearInterval(progressCheck);
+          showStatus({ status: 'error', message: `Progress monitoring failed: ${error.message}` });
+        }
+      }, 1000);
+    }
+
+    function showStatus(result) {
+      const statusDiv = document.getElementById('status');
+      statusDiv.className = result.status === 'success' ? 'success' : 'error';
+      statusDiv.innerHTML = ` 
+        <h3>${result.status === 'success' ? 'Success!' : 'Error!'}</h3>
+        <p>${result.message}</p>
+        ${result.storage_path ? `<p>Stored at: ${result.storage_path}</p>` : ''} 
+      `;
+      statusDiv.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

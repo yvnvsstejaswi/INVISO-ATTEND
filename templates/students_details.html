@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/students_details.css') }}">
+    <title>Students Details</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header Section -->
+            <div class="header">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='icons/logo.jpeg') }}" alt="Logo">
+                </div>
+                <div class="title">
+                    <h2>Attendance Management System</h2>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-photo">
+                        <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile Photo">
+                    </div>
+                    <div class="admin-name">
+                        <span><b>{{ current_user.username }}</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Section -->
+            <div class="navigation">
+                <div class="nav-left"> 
+                    <img src="{{ url_for('static', filename='icons/arrow.png') }}" alt="Arrow" width="40px" height="40px">
+                </div>
+                <div class="nav-center">
+                    <h2>Students Details</h2>
+                </div>
+                <div class="nav-right">
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('logout') }}">
+                                <img src="{{ url_for('static', filename='icons/logout_icon.jpg') }}" alt="Logout" class="logout-icon">
+                                <b>Log Out</b>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Student Details Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Date of Birth</th>
+                            <th>Gender</th>
+                            <th>Phone Number</th>
+                            <th>Program</th>
+                            <th>Admission Date</th>
+                            <th>Campus</th>
+                            <th>Address</th>
+                            <th>Father Name</th>
+                            <th>Mother Name</th>
+                            <th>Qualification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.user_id }}</td>
+                            <td>{{ student.full_name or 'N/A' }}</td>
+                            <td>{{ student.email or 'N/A' }}</td>
+                            <td>{{ student.dob or 'N/A' }}</td>
+                            <td>{{ student.gender or 'N/A' }}</td>
+                            <td>{{ student.phone or 'N/A' }}</td>
+                            <td>{{ student.program or 'N/A' }}</td>
+                            <td>{{ student.admission_date or 'N/A' }}</td>
+                            <td>{{ student.campus or 'N/A' }}</td>
+                            <td>{{ student.address or 'N/A' }}</td>
+                            <td>{{ student.father_name or 'N/A' }}</td>
+                            <td>{{ student.mother_name or 'N/A' }}</td>
+                            <td>{{ student.qualification or 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+    <title>Student Portal</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header Section -->
+            <div class="header">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='icons/logo.jpeg') }}" alt="Logo">
+                </div>
+                <div class="title">
+                    <h2>Attendance Management System</h2>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-photo">
+                        <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile Photo">
+                    </div>
+                    <div class="student-name">
+                        <span><b>{{ current_user.username }}</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Section -->
+            <div class="navigation">
+                <div class="nav-left"> 
+                    <img src="static\icons\arrow.png" alt="Arrow" width="40px" height="40px">
+                </div>
+                <div class="nav-center">
+                    <h2>Student Portal</h2>
+                </div>
+                <div class="nav-right">
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('logout') }}">
+                                <img src="{{ url_for('static', filename='icons/logout_icon.jpg') }}" alt="Logout" class="logout-icon">
+                                <b>Log Out</b>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Menu</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('student') }}" class="active">
+                                <img src="{{ url_for('static', filename='icons/home.jpg') }}" alt="Home" class="menu-icon">
+                                <span class="nav-icon">Home</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('student_profile') }}">
+                                <img src="{{ url_for('static', filename='icons/profile.png') }}" alt="Profile" class="menu-icon">
+                                <span class="nav-icon">Profile</span>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="{{ url_for('attendance_report') }}">
+                                <img src="{{ url_for('static', filename='icons/attendance.png') }}" alt="Attendance Report" class="menu-icon">
+                                <span class="nav-icon">Attendance Register</span>
+                            </a>
+                        </li>
+                    
+                        <li>
+                            <a href="{{ url_for('timetable') }}">
+                                <img src="{{ url_for('static', filename='icons/timetable.png') }}" alt="Timetable" class="menu-icon">
+                                <span class="nav-icon">Timetable</span>
+                            </a>
+                        </li>
+                    
+                        <li>
+                            <a href="{{ url_for('academic_calendar') }}">
+                                <img src="{{ url_for('static', filename='icons/calendar.png') }}" alt="Academic Calendar" class="menu-icon">
+                                <span class="nav-icon">Academic Calendar</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('notifications') }}">
+                                <img src="{{ url_for('static', filename='icons/notification.png') }}" alt="Notifications" class="menu-icon">
+                                <span class="nav-icon">Notifications</span>
+                            </a>
+                        </li>
+                    
+                        <li>
+                            <a href="{{ url_for('announcements') }}">
+                                <img src="{{ url_for('static', filename='icons/announcement.png') }}" alt="Announcements" class="menu-icon">
+                                <span class="nav-icon">Announcements</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('settings') }}">
+                                <img src="{{ url_for('static', filename='icons/settings.jpeg') }}" alt="Settings" class="menu-icon">
+                                <span class="nav-icon">Settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('help') }}">
+                                <img src="{{ url_for('static', filename='icons/help.png') }}" alt="Help" class="menu-icon">
+                                <span class="nav-icon">Help</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="home-content">
+                <div class="welcome">
+                    <h1>Welcome, {{ current_user.username }}!</h1>
+                    <p>Wishing you a wonderful learning journey. Stay curious and keep growing!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

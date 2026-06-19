@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance_register.css') }}">
+    <title>Attendance Register</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='icons/logo.jpeg') }}" alt="Logo">
+            </div>
+            <div class="title">
+                <h2>Attendance Management System</h2>
+            </div>
+            <div class="profile-section">
+                <div class="profile-photo">
+                    <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile Photo">
+                </div>
+                <div class="student-name">
+                    <span><b>{{ current_user.username }}</b></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <div class="nav-left">
+                <a href="{{ url_for('student_profile') }}">
+                    <img src="{{ url_for('static', filename='icons/arrow.png') }}" alt="Arrow" width="40px" height="40px">
+                </a>
+            </div>
+            <div class="nav-center">
+                <h2>Attendance Register - {{ current_user.full_name }}</h2>
+            </div>
+            <div class="nav-right">
+                <ul>
+                    <li>
+                        <a href="{{ url_for('logout') }}">
+                            <img src="{{ url_for('static', filename='icons/logout_icon.jpg') }}" alt="Logout" class="logout-icon">
+                            <b>Log Out</b>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="attendance-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in attendance_data %}
+                        <tr>
+                            <td>{{ record.full_name }}</td>
+                            <td><span class="status {{ record.status }}">{{ record.status.title() }}</span></td>
+                            <td>{{ record.timestamp.strftime('%I:%M %p') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>                        
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterAttendance() {
+            const month = document.getElementById('monthFilter').value;
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const rowMonth = row.cells[0].textContent.split('-')[1];
+                if(month === 'all' || rowMonth === month) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

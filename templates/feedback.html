@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom right, #e3f2fd, #bbdefb); /* Light blue gradient */
+            background-size: cover;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+        }
+
+        .feedback-container {
+            max-width: 600px;
+            margin: 150px auto 50px;
+            background-color: #5de3e8;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .feedback-container h2 {
+            text-align: center;
+            color: #1c1b3f;
+            margin-bottom: 20px;
+        }
+
+        .feedback-field {
+            margin-bottom: 15px;
+        }
+
+        .feedback-field label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        .feedback-field input[type="text"],
+        .feedback-field textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .feedback-field textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: #1c1b3f;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #311cab;
+        }
+
+        .alert-success {
+            color: green; 
+            text-align: center;
+            justify-content: center;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Display flash messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="alert-success">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    <div class="feedback-container">
+        <h2>Feedback Form</h2>
+        <form action="{{ url_for('feedback') }}" method="POST">
+            <div class="feedback-field">
+                <label>Username</label>
+                <input type="text" name="username" value="{{ current_user.username }}" readonly>
+            </div>
+            <div class="feedback-field">
+                <label>User ID</label>
+                <input type="text" name="user_id" value="{{ current_user.id }}" readonly>
+            </div>
+            <div class="feedback-field">
+                <label>Role</label>
+                <input type="text" name="role" value="{{ current_user.role }}" readonly>
+            </div>
+            <div class="feedback-field">
+                <label>Message</label>
+                <textarea name="message" placeholder="Type your feedback here..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+    </div>
+</body>
+</html>

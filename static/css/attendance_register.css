@@ -1,0 +1,72 @@
+/* Basic Styles */
+@import url('admin_details.css');
+
+.attendance-table {
+    margin: 80px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #f89cea;
+}
+
+th {
+    background-color: #1c1b3f;
+    color: white;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9em;
+}
+
+.present {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.absent {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.late {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Month Filter */
+#monthFilter {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 2px solid #1c1b3f;
+    background-color: white;
+    color: #1c1b3f;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .attendance-table {
+        margin: 10px;
+    }
+    
+    table {
+        font-size: 0.9em;
+    }
+    
+    th, td {
+        padding: 8px 10px;
+    }
+}

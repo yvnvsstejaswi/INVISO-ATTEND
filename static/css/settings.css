@@ -1,0 +1,64 @@
+/* Basic Styles */
+@import url('base.css');
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding-top: 180px;
+    background: #a6cfec;
+}
+
+.settings-container {
+    max-width: 600px;
+    margin: auto;
+    background: rgb(161, 238, 128);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #df2510;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.btn-submit {
+    background-color: #4432a6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    width: 100%;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background-color: #1a1a66;
+}
+
+.alert-success {
+    color: rgb(36, 25, 25); 
+    text-align: center;
+    justify-content: center;
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <title>Admin Portal</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header Section -->
+            <div class="header">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='icons/logo.jpeg') }}" alt="Logo">
+                </div>
+                <div class="title">
+                    <h2>Attendance Management System</h2>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-photo">
+                        <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile Photo">
+                    </div>                    
+                    <div class="admin-name">
+                        <span><b>{{ current_user.username }}</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Section -->
+            <div class="navigation">
+                <div class="nav-left"> 
+                    <img src="static\icons\arrow.png" alt="Arrow" width="40px" height="40px">
+                </div>
+                <div class="nav-center">
+                    <h2>Admin Portal</h2>
+                </div>
+                <div class="nav-right">
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('logout') }}">
+                                <img src="{{ url_for('static', filename='icons/logout_icon.jpg') }}" alt="Logout" class="logout-icon">
+                                <b>Log Out</b>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Menu</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('admin') }}" class="active">
+                                <img src="{{ url_for('static', filename='icons/home.jpg') }}" alt="Home" class="menu-icon">
+                                <span class="nav-icon">Home</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('admin_dashboard') }}">
+                                <img src="{{ url_for('static', filename='icons/dashboard.png') }}" alt="Dashboard" class="menu-icon">
+                                <span class="nav-icon">Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('admin_details') }}">
+                                <img src="{{ url_for('static', filename='icons/admin.jpg') }}" alt="Admin" class="menu-icon">
+                                <span class="nav-icon">Admin Details</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('student_details') }}">
+                                <img src="{{ url_for('static', filename='icons/student.png') }}" alt="Student" class="menu-icon">
+                                <span class="nav-icon">Students Details</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('teacher_details') }}">
+                                <img src="{{ url_for('static', filename='icons/teacher.png') }}" alt="Teacher" class="menu-icon">
+                                <span class="nav-icon">Teachers Details</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('attendance') }}">
+                                <img src="{{ url_for('static', filename='icons/attendance.png') }}" alt="Attendance" class="menu-icon">
+                                <span class="nav-icon">Attendance</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('settings') }}">
+                                <img src="{{ url_for('static', filename='icons/settings.jpeg') }}" alt="Settings" class="menu-icon">
+                                <span class="nav-icon">Settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('help') }}">
+                                <img src="{{ url_for('static', filename='icons/help.png') }}" alt="Help" class="menu-icon">
+                                <span class="nav-icon">Help</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <p>Welcome to Attendance Management System {{ current_user.username }}</p>
+            </div>
+            <div class="stats-container">
+                <!-- Students Box -->
+                <div class="stat-box students-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/students.png') }}" alt="Students">
+                    </div>
+                    <div class="stat-content">
+                        <p>Total Students</p>
+                        <p class="stat-number">{{ total_students }}</p>
+                    </div>
+                </div>
+        
+                <!-- Teachers Box -->
+                <div class="stat-box teachers-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/teachers.png') }}" alt="Teachers">
+                    </div>
+                    <div class="stat-content">
+                        <p>Total Teachers</p>
+                        <p class="stat-number">{{ total_teachers }}</p>
+                    </div>
+                </div>
+
+                <!-- Male Students -->
+                <div class="stat-box male-students-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/male.png') }}" alt="Male Students">
+                    </div>
+                    <div class="stat-content">
+                        <p>Male Students</p>
+                        <p class="stat-number">{{ male_students }}</p>
+                    </div>
+                </div>
+                
+                <!-- Female Students -->
+                <div class="stat-box female-students-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/female.jpg') }}" alt="Female Students">
+                    </div>
+                    <div class="stat-content">
+                        <p>Female Students</p>
+                        <p class="stat-number">{{ female_students }}</p>
+                    </div>
+                </div>
+
+                <!-- Male teachers -->
+                <div class="stat-box male-teachers-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/male_teacher.png') }}" alt="Male Teachers">
+                    </div>
+                    <div class="stat-content">
+                        <p>Male Teachers</p>
+                        <p class="stat-number">{{ male_teachers }}</p>
+                    </div>
+                </div>
+
+                 <!-- Female Teachers -->
+                 <div class="stat-box female-teachers-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/female_teacher.jpg') }}" alt="Female Teachers">
+                    </div>
+                    <div class="stat-content">
+                        <p>Female Teachers</p>
+                        <p class="stat-number">{{ female_teachers }}</p>
+                    </div>
+                </div>
+
+                <!-- Total Male Students Attended -->
+                <div class="stat-box male-students-attended-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/attended.jpeg') }}" alt="Male Students Attended">
+                    </div>
+                    <div class="stat-content">
+                        <p>Male Students Attended</p>
+                        <p class="stat-number">{{ male_students_attended }}</p>
+                    </div>
+                </div>
+                
+                <!-- Total Male Teachers Attended -->
+                <div class="stat-box male-teachers-attended-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/teachers_attended.png') }}" alt="Male Teachers Attended">
+                    </div>
+                    <div class="stat-content">
+                        <p>Male Teachers Attended<p>
+                        <p class="stat-number">{{ male_teachers_attended }}</p>
+                    </div>
+                </div>
+                
+                <!-- Total Female Students Attended -->
+                <div class="stat-box female-students-attended-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/attended.jpeg') }}" alt="Female Students Attended">
+                    </div>
+                    <div class="stat-content">
+                        <p>Female Students Attended</p>
+                        <p class="stat-number">{{ female_students_attended }}</p>
+                    </div>
+                </div>
+                
+                <!-- Total Female Teachers Attended -->
+                <div class="stat-box female-teachers-attended-box">
+                    <div class="stat-icon">
+                        <img src="{{ url_for('static', filename='icons/teachers_attended.png') }}" alt="Female Teachers Attended">
+                    </div>
+                    <div class="stat-content">
+                        <p>Female Teachers Attended</p>
+                        <p class="stat-number">{{ female_teachers_attended }}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

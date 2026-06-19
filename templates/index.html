@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendance Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+  <div class="main-panel">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="overlay-text">
+        Enhancing efficiency and accuracy in attendance monitoring.
+      </div>
+    </div>
+    
+    <!-- Right Panel -->
+    <div class="container">
+      <!-- Welcome Block -->
+      <div class="welcome-block">
+        <div class="welcome-message">
+          <img src="static\icons\logo.jpeg" alt="Logo" class="logo">
+          <br>
+          <p><strong>Revolutionizing Attendance Tracking System</strong></p>
+        </div>
+      </div>
+
+      <div class="button-container">
+        <a href="/admin_login">
+          <button>
+            <img src="{{ url_for('static', filename='/icons/admin_icon.jpeg') }}" alt="Admin Icon"> Admin
+          </button>
+        </a>
+        <a href="/student_login">
+          <button>
+            <img src="{{ url_for('static', filename='/icons/student_icon.jpeg') }}" alt="Student Icon"> Student
+          </button>
+        </a>
+        <a href="/teacher_login">
+          <button>
+            <img src="{{ url_for('static', filename='/icons/teacher_icon.jpeg') }}" alt="Teacher Icon"> Teacher
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

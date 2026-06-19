@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            background-color: #92f1ee;
+        }
+        h1 {
+            color: #ff0000;
+        }
+        .button {
+            background-color: #5050fb;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            display: inline-block;
+            font-size: 16px;
+            margin: 20px 0;
+            cursor: pointer;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+        .button:hover {
+            background-color: #1518e7;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #ddd;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mark Attendance - Live Camera Feed</h1>
+    <div>
+        <img src="{{ url_for('attendance_feed') }}" alt="Live Attendance Feed">
+    </div>
+    <div>
+        <button id="startBtn" class="button" onclick="startAttendance()">Start Attendance</button>
+        <button id="stopBtn" class="button" onclick="stopAttendance()" disabled>Stop Attendance</button>
+        <a href="{{ url_for('attendance') }}" class="button">Back to Attendance</a>
+    </div>
+    <script>
+        let attendanceActive = false;
+    
+        function checkFeed() {
+            const img = document.querySelector('img');
+            img.onerror = () => {
+                if (attendanceActive) {
+                    console.error('Feed connection lost');
+                    stopAttendance();
+                }
+            };
+        }
+    
+        async function startAttendance() {
+            if (!attendanceActive) {
+                try {
+                    const response = await fetch('/start_attendance', { method: 'POST' });
+                    if (!response.ok) throw new Error('Failed to start');
+                    
+                    attendanceActive = true;
+                    document.getElementById("stopBtn").disabled = false;
+                    document.getElementById("startBtn").disabled = true;
+                    checkFeed();
+                    console.log("Attendance started");
+                } catch (error) {
+                    console.error('Error:', error);
+                }
+            }
+        }
+    
+        async function stopAttendance() {
+            if (attendanceActive) {
+                try {
+                    const response = await fetch('/stop_attendance', { method: 'POST' });
+                    if (!response.ok) throw new Error('Failed to stop');
+                    
+                    attendanceActive = false;
+                    document.getElementById("startBtn").disabled = false;
+                    document.getElementById("stopBtn").disabled = true;
+                    console.log("Attendance stopped");
+                } catch (error) {
+                    console.error('Error:', error);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

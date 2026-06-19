@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/timetable.css') }}">
+    <title>Timetable</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='icons/logo.jpeg') }}" alt="Logo">
+            </div>
+            <div class="title">
+                <h2>Attendance Management System</h2>
+            </div>
+            <div class="profile-section">
+                <div class="profile-photo">
+                    <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile Photo">
+                </div>
+                <div class="student-name">
+                    <span><b>{{ current_user.username }}</b></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <div class="nav-left">
+                <a href="{{ url_for('student_profile') }}">
+                    <img src="{{ url_for('static', filename='icons/arrow.png') }}" alt="Arrow" width="40px" height="40px">
+                </a>
+            </div>
+            <div class="nav-center">
+                <h2>Weekly Timetable</h2>
+            </div>
+            <div class="nav-right">
+                <ul>
+                    <li>
+                        <a href="{{ url_for('logout') }}">
+                            <img src="{{ url_for('static', filename='icons/logout_icon.jpg') }}" alt="Logout" class="logout-icon">
+                            <b>Log Out</b>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Timetable Table -->
+        <div class="timetable-wrapper">
+            <table class="timetable">
+                <tr>
+                    <th>Day</th>
+                    <th>9:00 - 10:00</th>
+                    <th>10:00 - 11:00</th>
+                    <th>11:00 - 12:00</th>
+                    <th>1:00 - 2:00</th>
+                    <th>2:00 - 3:00</th>
+                </tr>
+                <tr>
+                    <td>Monday</td>
+                    <td>Math</td>
+                    <td>English</td>
+                    <td>Physics</td>
+                    <td>Break</td>
+                    <td>Biology</td>
+                </tr>
+                <tr>
+                    <td>Tuesday</td>
+                    <td>Computer</td>
+                    <td>Math</td>
+                    <td>English</td>
+                    <td>Break</td>
+                    <td>Chemistry</td>
+                </tr>
+                <tr>
+                    <td>Wednesday</td>
+                    <td>Biology</td>
+                    <td>Physics</td>
+                    <td>Math</td>
+                    <td>Break</td>
+                    <td>Computer</td>
+                </tr>
+                <tr>
+                    <td>Thursday</td>
+                    <td>English</td>
+                    <td>Chemistry</td>
+                    <td>Math</td>
+                    <td>Break</td>
+                    <td>Physics</td>
+                </tr>
+                <tr>
+                    <td>Friday</td>
+                    <td>Computer</td>
+                    <td>Biology</td>
+                    <td>English</td>
+                    <td>Break</td>
+                    <td>Math</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

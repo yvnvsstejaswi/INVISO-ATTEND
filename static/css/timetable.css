@@ -1,0 +1,36 @@
+/* Basic Styles */
+@import url('base.css');
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 80px 30px 20px; 
+}
+
+.timetable-wrapper {
+    padding: 180px 20px;
+}
+
+.timetable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.timetable th,
+.timetable td {
+    padding: 12px;
+    border: 1px solid #004080;
+    text-align: center;
+}
+
+.timetable th {
+    background-color: #004080;
+    color: white;
+}
+
+.timetable tr:nth-child(even) {
+    background-color: #e6f2ff;
+}

@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 30px;
+    background-color: #1c1b3f;
+    color: rgb(217, 224, 23);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 40px;
+}
+
+.title {
+    flex: 1;
+    margin-left: 10px;
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-photo img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.admin-name span {
+    color: rgb(217, 224, 23);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Navigation */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #f89ce4;
+    border-bottom: 1px solid #eb52d4;
+    position: fixed;
+    top: 65px;
+    left: 0;
+    right: 0;
+    z-index: 900;
+}
+
+.nav-left img {
+    height: 40px;
+}
+
+.nav-center h2 {
+    color: #311cab;
+    font-size: 1.5rem;
+}
+
+.nav-right ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-right ul li a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #0e0000e6;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.nav-right ul li a:hover {
+    background-color: #ea290b;
+    color: white;
+}
+
+.logout-icon {
+    width: 30px;
+    height: 30px;
+}
+
+/* Help Body Section */
+.help-body-section {
+    min-height: 100vh; 
+    background: linear-gradient(to bottom right, #e3f2fd, #bbdefb);
+    padding-top: 40px;
+    padding-bottom: 60px;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Container */
+.container {
+    margin-top: 20px; 
+    padding: 20px 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.role-help {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px; 
+    margin-top: 250px;
+}
+
+.role-help h3 {
+    color: #eb4e2b;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.role-help p {
+    font-size: 16px;
+    color: #333333;
+}
+
+/* Contact Support */
+.contact-support {
+    text-align: center;
+    padding-top: 30px;
+    color:rgb(27, 45, 29);
+}
+
+/* Help Cards */
+.card {
+    width: 150px;
+    height: 150px;
+    background-color: #f6e3f2;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 15px;
+    text-decoration: none;
+}
+
+.card img {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+}
+
+.label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+}
+
+a {
+    text-decoration: none;
+}
+
+.card:hover {
+    background-color: rgb(168, 235, 34);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        margin-top: 180px;
+        gap: 20px;
+    }
+
+    .card {
+        width: 100px;
+        height: 130px;
+    }
+
+    .card img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .label {
+        font-size: 14px;
+    }
+}

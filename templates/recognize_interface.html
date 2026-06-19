@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition</title>
+    <style>
+        body {
+            background-color: rgb(163, 234, 210);
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+        #video-feed {
+            width: 640px;
+            height: 480px;
+            border: 2px solid #333;
+            background-color: white;
+        }
+        .controls {
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 16px;
+            background-color: rgb(76, 76, 235);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Real-time Face Recognition</h1>
+        <img id="video-feed" src="{{ url_for('recognition_feed') }}" alt="Recognition Feed">
+        <div class="controls">
+            <button onclick="startRecognition()">Start Recognition</button>
+            <button onclick="stopRecognition()">Stop Recognition</button>
+        </div>
+    </div>
+
+    <script>
+        function startRecognition() {
+            fetch('/start_recognition', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => console.log(data));
+        }
+
+        function stopRecognition() {
+            fetch('/stop_recognition', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => console.log(data));
+        }
+    </script>
+</body>
+</html>

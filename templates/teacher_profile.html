@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/teacher_profile.css') }}">
+    <title>Teacher Profile</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header Section -->
+            <div class="header">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='icons/logo.jpeg') }}" alt="Logo">
+                </div>
+                <div class="title">
+                    <h2>Attendance Management System</h2>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-photo">
+                        <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile Photo">
+                    </div>
+                    <div class="admin-name">
+                        <span><b>{{ current_user.username }}</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Section -->
+            <div class="navigation">
+                <div class="nav-left"> 
+                    <img src="static\icons\arrow.png" alt="Arrow" width="40px" height="40px">
+                </div>
+                <div class="nav-center">
+                    <h2>Teacher Profile</h2>
+                </div>
+                <div class="nav-right">
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('logout') }}">
+                                <img src="{{ url_for('static', filename='icons/logout_icon.jpg') }}" alt="Logout" class="logout-icon">
+                                <b>Log Out</b>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <form id="profileForm" enctype="multipart/form-data" method="POST" action="/upload_profile_pic">
+                <input type="file" id="profile-photo-input" name="profile_pic" accept="image/*" hidden onchange="submitProfilePic()" />
+            </form>              
+
+            <!-- Admin Profile Content -->
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-photo-container">
+                        <div class="photo-wrapper">
+                            <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile Photo" class="profile-pic">
+                        </div>
+                        <input type="file" id="profile-photo-input" accept="image/*" hidden>
+                    </div>                                    
+                
+                    <div class="profile-info">
+                        <h1 class="profile-title" id="full-name">{{ current_user.full_name }}</h1>
+                    </div>
+                
+                    <div class="profile-id">
+                        <h1 class="profile-title" id="user-id">ID: {{ current_user.id }}</h1>
+                    </div>
+                </div>                
+
+                <div class="details-container">
+                    <div class="details-section">
+                        <label>First Name:</label>
+                        <input type="text" id="first-name" oninput="showSaveButton('first-name')" class="editable" value="{{ current_user.first_name }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Middle Name:</label>
+                        <input type="text" id="middle-name" class="editable" value="{{ current_user.middle_name }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Last Name:</label>
+                        <input type="text" id="last-name" class="editable" value="{{ current_user.last_name }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>ID:</label>
+                        <input type="text" id="id" class="editable" value="{{ current_user.id }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Gender:</label>
+                        <input type="text" id="gender" class="editable" value="{{ current_user.gender }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Father Name:</label>
+                        <input type="text" id="father-name" class="editable" value="{{ current_user.father_name }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Mother Name:</label>
+                        <input type="text" id="mother-name" class="editable" value="{{ current_user.mother_name }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Date of Birth:</label>
+                        <input type="text" id="dob" class="editable" value="{{ current_user.dob }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    
+                    <div class="details-section">
+                        <label>Blood Group:</label>
+                        <input type="text" id="blood-group" class="editable" value="{{ current_user.blood_group }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Marital Status:</label>
+                        <input type="text" id="marital-status" class="editable" value="{{ current_user.marital_status }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Mother Tongue:</label>
+                        <input type="text" id="mother-tongue" class="editable" value="{{ current_user.mother_tongue }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Cast Category:</label>
+                        <input type="text" id="cast-category" class="editable" value="{{ current_user.cast_category }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Email:</label>
+                        <input type="email" id="email" class="editable" value="{{ current_user.email }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Alternate Email:</label>
+                        <input type="email" id="alternateemail" class="editable" value="{{ current_user.alternate_email}}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Phone Number:</label>
+                        <input type="phone" id="phonenumber" class="editable" value="{{ current_user.phone_number }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Alternate Phone Number:</label>
+                        <input type="phone" id="alternatephonenumber" class="editable" value="{{ current_user.alternate_phone_number }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Identification Mark:</label>
+                        <input type="text" id="id-mark" class="editable" value="{{ current_user.identification_mark }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Disability:</label>
+                        <input type="text" id="disability" class="editable" value="{{ current_user.disability }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Height:</label>
+                        <input type="text" id="height" class="editable" value="{{ current_user.height }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Weight:</label>
+                        <input type="text" id="weight" class="editable" value="{{ current_user.weight }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                    <div class="details-section">
+                        <label>Religion:</label>
+                        <input type="text" id="religion" class="editable" value="{{ current_user.religion }}">
+                        <button type="button" onclick="enableEdit()">Edit</button>
+                    </div>
+                        <div class="details-section">
+                            <label>Nationality:</label>
+                            <input type="text" id="nationality" class="editable" value="{{ current_user.nationality }}">
+                            <button type="button" onclick="enableEdit()">Edit</button>
+                        </div>
+                        <div class="details-section">
+                            <label>Qualification:</label>
+                            <input type="text" id="qualification" class="editable" value="{{ current_user.qualification }}">
+                            <button type="button" onclick="enableEdit()">Edit</button>
+                        </div>
+                        <div class="details-section">
+                            <label>Languages Known:</label>
+                            <input type="text" id="languagesknown" class="editable" value="{{ current_user.languages_known }}">
+                            <button type="button" onclick="enableEdit()">Edit</button>
+                        </div>
+                        <div class="details-section">
+                            <label>Current Address:</label>
+                            <input type="text" id="currentaddress" class="editable" value="{{ current_user.current_address }}">
+                            <button type="button" onclick="enableEdit()">Edit</button>
+                        </div>
+                        <div class="details-section">
+                            <label>Permanent Address:</label>
+                            <input type="text" id="permanentaddress" class="editable" value="{{ current_user.permanent_address }}">
+                            <button type="button" onclick="enableEdit()">Edit</button>
+                        </div>
+                        <div class="details-section">
+                            <label>City:</label>
+                            <input type="text" id="city" class="editable" value="{{ current_user.city }}">
+                            <button type="button" onclick="enableEdit()">Edit</button>
+                        </div>
+                        <div class="details-section">
+                            <label>State:</label>
+                            <input type="text" id="state" class="editable" value="{{ current_user.state }}">
+                            <button type="button" onclick="enableEdit()">Edit</button>
+                        </div>
+                        <div class="details-section">
+                            <label>Country:</label>
+                            <input type="text" id="country" class="editable" value="{{ current_user.country }}">
+                            <button type="button" onclick="enableEdit()">Edit</button>
+                        </div>
+                        <div class="details-section">
+                            <label>Postal Code:</label>
+                            <input type="text" id="postalcode" class="editable" value="{{ current_user.postal_code }}">
+                            <button type="button" onclick="enableEdit()">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="save-all-btn" onclick="saveAllDetails()">Save All</button>
+
+        </div>
+    
+        <script>
+            document.getElementById('profile-photo-input').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.querySelector('.profile-pic').src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            function submitProfilePic() {
+                document.getElementById('profileForm').submit();
+            }
+
+            // Function to  edit mode
+            function enableEdit() {
+                document.getElementById("first-name").focus(); 
+
+                document.getElementById("middle-name").focus(); 
+
+                document.getElementById("last-name").focus(); 
+
+                document.getElementById("id").focus(); 
+
+                document.getElementById("gender").focus(); 
+
+                document.getElementById("father-name").focus(); 
+
+                document.getElementById("mother-name").focus(); 
+
+                document.getElementById("dob").focus(); 
+
+                document.getElementById("blood-group").focus(); 
+
+                document.getElementById("marital-status").focus(); 
+
+                document.getElementById("mother-tongue").focus(); 
+
+                document.getElementById("cast-category").focus(); 
+
+                document.getElementById("email").focus();
+
+                document.getElementById("alternateemail").focus(); 
+
+                document.getElementById("phonenumber").focus();
+
+                document.getElementById("alternatephonenumber").focus(); 
+
+
+                document.getElementById("currentaddress").focus(); 
+
+                document.getElementById("permanentaddress").focus(); 
+
+                document.getElementById("city").focus(); 
+
+                document.getElementById("state").focus(); 
+
+                document.getElementById("country").focus(); 
+
+                document.getElementById("postalcode").focus(); 
+
+                document.getElementById("id-mark").focus(); 
+
+                document.getElementById("disability").focus(); 
+
+                document.getElementById("height").focus(); 
+
+                document.getElementById("weight").focus(); 
+
+                document.getElementById("religion").focus(); 
+
+                document.getElementById("nationality").focus(); 
+
+                document.getElementById("qualification").focus(); 
+
+                document.getElementById("castcategory").focus();
+
+                document.getElementById("languagesknown").focus(); 
+
+            }
+            function saveAllDetails() {
+                const data = {
+                    id: parseInt('{{ current_user.id }}'),
+                    first_name: document.getElementById("first-name").value,
+                    middle_name: document.getElementById("middle-name").value,
+                    last_name: document.getElementById("last-name").value,
+                    gender: document.getElementById("gender").value,
+                    father_name: document.getElementById("father-name").value,
+                    mother_name: document.getElementById("mother-name").value,
+                    dob: document.getElementById("dob").value,
+                    blood_group: document.getElementById("blood-group").value,
+                    marital_status: document.getElementById("marital-status").value,
+                    mother_tongue: document.getElementById("mother-tongue").value,
+                    cast_category: document.getElementById("cast-category").value,
+                    email: document.getElementById("email").value,
+                    alternate_email: document.getElementById("alternateemail").value,
+                    phone_number: document.getElementById("phonenumber").value,
+                    alternate_phone_number: document.getElementById("alternatephonenumber").value,
+                    identification_mark: document.getElementById("id-mark").value,
+                    disability: document.getElementById("disability").value,
+                    height: document.getElementById("height").value,
+                    weight: document.getElementById("weight").value,
+                    religion: document.getElementById("religion").value,
+                    nationality: document.getElementById("nationality").value,
+                    qualification: document.getElementById("qualification").value,
+                    languages_known: document.getElementById("languagesknown").value,
+                    current_address: document.getElementById("currentaddress").value,
+                    permanent_address: document.getElementById("permanentaddress").value,
+                    city: document.getElementById("city").value,
+                    state: document.getElementById("state").value,
+                    country: document.getElementById("country").value,
+                    postal_code: document.getElementById("postalcode").value
+                };
+
+                console.log('Sending data:', data);
+
+                fetch('/save_teacher_profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(result => {
+                    console.log('Server response:', result);
+                    alert(result.message || "Saved successfully");
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("Failed to save: " + error);
+                });
+            }
+        </script>
+    </body>
+    </html>

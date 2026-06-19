@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance.css') }}">
+    <title>Attendance System</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header Section -->
+            <div class="header">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='icons/logo.jpeg') }}" alt="Logo">
+                </div>
+                <div class="title">
+                    <h2>Attendance Management System</h2>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-photo">
+                        <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile Photo">
+                    </div>
+                    <div class="admin-name">
+                        <span><b>{{ current_user.username }}</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Section -->
+            <div class="navigation">
+                <div class="nav-left"> 
+                    <img src="static\icons\arrow.png" alt="Arrow" width="40px" height="40px">
+                </div>
+                <div class="nav-center">
+                    <h2>Attendance System</h2>
+                </div>
+                <div class="nav-right">
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('logout') }}">
+                                <img src="{{ url_for('static', filename='icons/logout_icon.jpg') }}" alt="Logout" class="logout-icon">
+                                <b>Log Out</b>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Buttons Section -->
+            <div class="buttons-container">
+                <!-- Capture Faces -->
+                <div class="button-box">
+                    <h3>Capture Faces</h3>
+                    <img src="{{ url_for('static', filename='icons/capture_icon.png') }}" id="captureFacesIcon" alt="Capture Faces" class="icon">
+                    <br>
+                    <p><strong>Capture images of users to store in the dataset for recognition.</strong></p>
+                    <button class="action-button" id="captureFacesBtn">Capture Faces</button>
+                    <script>
+                            document.getElementById("captureFacesBtn").addEventListener("click", function() {
+                                window.location.href = "{{ url_for('start_face_capture') }}"
+                            });
+                    </script>
+
+                </div>
+
+                <!-- Train Dataset -->
+                <div class="button-box">
+                    <h3>Train Dataset</h3>
+                    <img src="{{ url_for('static', filename='icons/train_dataset.png') }}" id="TrainDatasetIcon" alt="Train Dataset" class="icon">
+                    <br>
+                    <p><strong>Train the face recognition model using the collected images.</strong></p>
+                    <button class="action-button" id="trainModelBtn">Train Dataset</button>
+
+                    <script>
+                        document.getElementById("trainModelBtn").addEventListener("click", function() {
+                            window.location.href = "{{ url_for('train_model') }}";
+                        });
+                    </script>
+                </div>
+
+                <!-- Recognize Faces -->
+                <div class="button-box">
+                    <h3>Recognize Faces</h3>
+                    <img src="{{ url_for('static', filename='icons/recognize_icon.png') }}" id="RecognizeIcon" alt="Recognize Faces" class="icon">
+                    <br>
+                    <p><strong>Recognize faces using the trained model and verify users.</strong></p>
+                    <button class="action-button" id="recognizeFacesBtn">Recognize</button>
+
+                    <script>
+                        document.getElementById("recognizeFacesBtn").addEventListener("click", function() {
+                            window.location.href = "{{ url_for('recognize_route') }}";
+                        });
+                    </script>
+                </div>
+
+                <!-- Mark Attendance -->
+                <div class="button-box">
+                    <h3>Mark Attendance</h3>
+                    <img src="{{ url_for('static', filename='icons/recognize_icon.png') }}" id="RecognizeIcon" alt="Recognize Faces" class="icon">
+                    <br>
+                    <p><strong>Automatically mark attendance based on recognized faces.</strong></p>
+                    <button class="action-button" id="markAttendanceBtn">Mark Attendance</button>
+
+                    <script>
+                        document.getElementById("markAttendanceBtn").addEventListener("click", function() {
+                            window.location.href = "{{ url_for('mark_attendance_route') }}";
+                        });
+                    </script>
+                </div>
+
+                <!-- Generate Report -->
+                <div class="button-box">
+                    <h3>Generate Report</h3>
+                    <img src="{{ url_for('static', filename='icons/generate_report_icon.png') }}" id="GenerateReportIcon" alt="Generate Report" class="icon">
+                    <br>
+                    <p><strong>Generate attendance reports for tracking and analysis.</strong></p>
+                    <button class="action-button" id="generateReportBtn">Generate Report</button>
+
+                    <script>
+                        document.getElementById("generateReportBtn").addEventListener("click", function() {
+                            window.location.href = "{{ url_for('generate_report_route') }}";
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

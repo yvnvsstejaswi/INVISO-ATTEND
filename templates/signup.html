@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Sign Up</h2>
+
+        <!-- Flash Messages -->
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for message in messages %}
+                            <div class="flash-message error">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+        <form method="POST" action="/signup" enctype="multipart/form-data" onsubmit="return validateCaptcha()">
+            <label for="role">Sign up as:</label>
+            <select id="role" name="role" required>
+                <option value="admin">Admin</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
+
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" name="full_name" placeholder="Enter Full Name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter Email" required>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Choose a Username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a Password" required>
+
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" placeholder="Enter Phone Number" required>
+
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="face_image">Upload Face Image</label>
+            <input type="file" id="face_image" name="face_image">
+
+            <!-- Captcha -->
+            <label for="captcha">Captcha</label>
+            <div class="captcha-box">
+              <span id="captcha-text" onclick="generateCaptcha()"></span>
+            </div>
+            <br>
+            <input type="text" id="captcha" name="captcha" placeholder="Enter Captcha" required>
+            
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p>Already have an account? <a href="{{ url_for('index') }}">Home</a></p>
+    </div>
+
+    <script>
+        let currentCaptcha = "";
+    
+        function generateCaptcha() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            currentCaptcha = "";
+            for (let i = 0; i < 6; i++) {
+                currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById("captcha-text").innerText = currentCaptcha;
+        }
+    
+        function validateCaptcha() {
+            const userInput = document.getElementById("captcha").value;
+            if (userInput === currentCaptcha) {
+                return true;
+            } else {
+                alert("Incorrect CAPTCHA. Please try again.");
+                return false;
+            }
+        }
+    
+        window.onload = generateCaptcha;
+    </script>    
+</body>
+</html>
